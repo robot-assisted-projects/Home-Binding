@@ -1,3 +1,4 @@
+import { BuyingDirectory } from './BuyingGuide'
 import { ArrowLeft, ArrowRight, Lightbulb } from 'lucide-react'
 import { families, glossary, tools, spineExamples } from '../data/learning'
 import type { Family, Technique } from '../domain/technique'
@@ -42,7 +43,12 @@ export function Guide({
         <section>
           <h2>Start with your pages</h2>
           <p>
-            <strong>Folding blank paper?</strong> Fold one sheet in half and you get four pages, counting both
+            <strong>Only have a sheet of paper?</strong> Try an{' '}
+            <a href="#/technique/accordion">accordion book</a> for a story that unfolds in a single line. With
+            scissors you can also turn one sheet into an <a href="#/technique/zine">eight-page zine</a>.
+          </p>
+          <p>
+            <strong>Folding a stack?</strong> Fold one sheet in half and you get four pages, counting both
             sides. Nest six folded sheets together for a 24-page booklet. That group of sheets is called a{' '}
             <strong>signature</strong>. You can sew or staple through its fold.
           </p>
@@ -78,7 +84,7 @@ export function Guide({
           </a>
         </section>
         <section>
-          <h2>Three families of binding</h2>
+          <h2>Binding families</h2>
           <p>
             Each family describes what holds the book together. Some methods mix them. For example, case binding
             uses thread for the pages and glue to attach the hard covers.
@@ -130,7 +136,7 @@ export function Guide({
   )
 }
 
-export function Tools() {
+export function Tools({ catalog }: { catalog: readonly Technique[] }) {
   return (
     <div className="container reading">
       <BackLink />
@@ -140,6 +146,7 @@ export function Tools() {
           Build a kit around the jobs you do often. For a first book, a few items from a sewing box, a kitchen
           drawer and a desk may be enough.
         </p>
+        <BuyingDirectory catalog={catalog} />
         <section>
           <h2>When is a machine worth it?</h2>
           <p>
@@ -199,6 +206,10 @@ export function Tools() {
             Each technique lists two estimated US dollar totals for reusable tools. The basic setup assumes you
             have everyday supplies like scissors and a ruler. The upgraded setup gives a total for that kit, so
             you don’t need to add the two prices together.
+          </p>
+          <p>
+            The equipment guides compare individual machines and bundles. A model can fall outside the project’s
+            setup ranges, especially if it’s built for larger batches. Check which accessories are included.
           </p>
           <p>
             A $0 starting price means you may already have all the tools. Each project estimates the cost of

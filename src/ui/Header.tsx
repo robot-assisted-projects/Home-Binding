@@ -9,7 +9,7 @@ const links = [
 
 export function Header({ route, saved, comparing }: { route: string; saved: number; comparing: number }) {
   const [open, setOpen] = useState(false)
-  const current = route.startsWith('/technique/') ? '/' : route
+  const current = route.startsWith('/technique/') ? '/' : route.startsWith('/equipment/') ? '/tools' : route
   return (
     <header
       className="site-header"

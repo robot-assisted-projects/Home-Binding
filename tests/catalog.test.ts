@@ -1,3 +1,4 @@
+import { buyingGuides } from '../src/data/buying.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { catalog } from '../src/data/catalog.ts'
@@ -75,4 +76,37 @@ test('equipment filters distinguish machine projects from basic and specialized 
   assert.ok(!matches(coil, { equipment: 'Binding machine' }))
   assert.ok(matches(coil, { equipment: 'Household tools' }))
   assert.equal(price([1900, 2500]), '$1,900–2,500')
+})
+
+test('machine and punch projects have sourced, distinct options in increasing price order', () => {
+  for (const project of catalog) {
+    if (project.equipment === 'Binding machine' || project.equipment === 'Specialty punch') {
+      const first = buyingGuides[project.id]?.models[0]
+      assert.ok(first, project.id)
+      const [low, high] = project.gear.basic.cost
+      assert.ok(first.price >= low && first.price <= high, project.id)
+    }
+  }
+  for (const [id, guide] of Object.entries(buyingGuides)) {
+    assert.ok(
+      catalog.some((t) => t.id === id),
+      id,
+    )
+    assert.ok(guide && guide.advice && guide.compatibility && guide.models.length >= 2, id)
+    assert.equal(new Set(guide.models.map((m) => m.name)).size, guide.models.length)
+    let last = 0
+    for (const model of guide.models) {
+      assert.ok(model.name && model.capability && model.verdict, id)
+      assert.equal(new URL(model.url).protocol, 'https:')
+      assert.ok(Number.isInteger(model.price) && model.price > last, model.name)
+      last = model.price
+    }
+  }
+})
+
+test('folding projects need no tool purchases and stay distinct from sewn folded paper', () => {
+  const folded = catalog.filter((t) => matches(t, { family: 'Folded', budget: 0 }))
+  assert.ok(folded.length >= 3)
+  assert.ok(folded.every((t) => t.paper === 'Folded' && t.equipment === 'Household tools'))
+  assert.ok(catalog.some((t) => matches(t, { family: 'Sewn', paper: 'Folded' })))
 })

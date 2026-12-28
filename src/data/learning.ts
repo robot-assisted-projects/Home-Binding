@@ -5,13 +5,19 @@ export const families: Record<Family, { method: string; tradeoff: string }> = {
     method:
       'Thread passes through holes in the paper. Sew through a fold to open a book wide, or through a stack of loose sheets for a decorative edge.',
     tradeoff:
-      'A needle and thread go a long way. Sewing several sections takes practice, especially if you want the thread tension even.',
+      'A needle and thread go a long way. Try French link for a decorative exposed spine or sew over cloth tapes to support a thicker journal. Both take practice to keep the thread tension even.',
   },
   Glued: {
     method:
-      'Adhesive holds sheets together or attaches a sewn book to its case. A brush and clamps work for many paperbacks. A thermal binder heats the glue in a ready-made cover.',
+      'Adhesive holds sheets together or attaches a sewn book to its case. A brush and clamps work for many paperbacks. Double-fan binding works glue just between the pages. A thermal binder heats the glue in a ready-made cover.',
     tradeoff:
-      'You get a neat spine and plenty of room for pages. Allow time for glue to dry or cool, and expect a glued paperback to resist opening flat.',
+      'For a permanent book, let flexible glue dry fully before opening it. For notes you want to pull out, use padding compound that releases one sheet at a time.',
+  },
+  Folded: {
+    method:
+      'The paper itself holds the book together. One strip can open out in a zigzag. A slit lets a single sheet collapse into pages or lets two sheets lock together.',
+    tradeoff:
+      'These are quick projects with no drying time. They suit short stories and small sketches. Repeated flexing wears through a crease, and adding pages is difficult.',
   },
   Mechanical: {
     method:

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
+import { EquipmentPage } from './features/BuyingGuide'
+import { buyingGuides } from './data/buying'
 import { catalog } from './data/catalog'
 import { comparisonLimit } from './domain/comparison'
 import { selectByIds, type Filters } from './domain/discovery'
@@ -30,7 +32,15 @@ export function App() {
   const route = preset ? '/compare' : location
   const [saved, setSaved] = useStoredList('home-binding.saved', techniqueIds)
   const [comparing, setComparing] = useStoredList('home-binding.comparing', techniqueIds, comparisonLimit)
-  const [filters, setFilters] = useState<Filters>({})
+  // Keep the catalog context on reload without applying it to a shared link in another tab.
+  const [filters, setFilters] = useState<Filters>(() => window.history.state?.catalogFilters ?? {})
+  useEffect(() => {
+    try {
+      window.history.replaceState({ ...window.history.state, catalogFilters: filters }, '')
+    } catch {
+      // Some embedded and offline viewers restrict changes to history.
+    }
+  }, [location, filters])
   const [limit, setLimit] = useState(false)
   const actions = {
     saved,
@@ -52,13 +62,18 @@ export function App() {
 
   useEffect(() => {
     const title = document.querySelector('main h1')?.textContent
-    document.title = title + ' · Home Binding'
+    document.title = title + (location.startsWith('/equipment/') ? ' equipment' : '') + ' · Home Binding'
     setLimit(false)
     document.querySelector('main')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [location])
 
   function page() {
+    if (route.startsWith('/equipment/')) {
+      const project = catalog.find((t) => route === '/equipment/' + t.id)
+      const guide = project && buyingGuides[project.id]
+      if (project && guide) return <EquipmentPage key={project.id} technique={project} guide={guide} />
+    }
     switch (route) {
       case '/':
         return (
@@ -70,7 +85,7 @@ export function App() {
       case '/guide':
         return <Guide catalog={catalog} onFamily={(family) => setFilters({ family })} />
       case '/tools':
-        return <Tools />
+        return <Tools catalog={catalog} />
       case '/saved':
         return <Saved actions={actions} techniques={selectByIds(catalog, saved)} />
       case '/compare':

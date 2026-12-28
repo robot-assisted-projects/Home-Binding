@@ -112,3 +112,4 @@
   .compare-link { gap: 2px; font-size: 12px; }
   .compare-table tbody td { padding: 0 6px 10px; }
 }
+.compare-table td a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }

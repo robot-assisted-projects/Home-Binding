@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, Check, Plus, X } from 'lucide-react'
+import { buyingGuides } from '../data/buying'
 import { comparisonLimit, comparisonSections } from '../domain/comparison.ts'
 import type { Technique } from '../domain/technique.ts'
 import { BookArt } from '../ui/BookArt'
@@ -157,6 +158,24 @@ function ComparisonTable({ selected, remove }: { selected: Technique[]; remove: 
           ))}
         </tbody>
       ))}
+      {selected.some((t) => buyingGuides[t.id]) && (
+        <tbody>
+          <tr>
+            <th scope="row">Equipment buying guides</th>
+            {selected.map((t) => (
+              <td key={t.id}>
+                {buyingGuides[t.id] ? (
+                  <a href={'#/equipment/' + t.id} aria-label={'Models and prices for ' + t.name}>
+                    Models and prices
+                  </a>
+                ) : (
+                  '—'
+                )}
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      )}
     </table>
   )
 }

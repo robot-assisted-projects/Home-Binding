@@ -17,15 +17,29 @@ import thermal from './techniques/thermal.ts'
 import strip from './techniques/strip.ts'
 import channel from './techniques/channel.ts'
 import slide from './techniques/slide.ts'
+import frenchLink from './techniques/french-link.ts'
+import tapes from './techniques/tapes.ts'
+import doubleFan from './techniques/double-fan.ts'
+import padding from './techniques/padding.ts'
+import accordion from './techniques/accordion.ts'
+import zine from './techniques/zine.ts'
+import slot from './techniques/slot.ts'
 
 export const catalog: readonly Technique[] = [
   pamphlet,
   japanese,
   coptic,
   longStitch,
+  frenchLink,
+  tapes,
   perfect,
   caseBinding,
   thermal,
+  doubleFan,
+  padding,
+  accordion,
+  zine,
+  slot,
   wire,
   comb,
   spiral,

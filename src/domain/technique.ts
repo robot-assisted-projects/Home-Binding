@@ -1,4 +1,4 @@
-export type Family = 'Sewn' | 'Glued' | 'Mechanical'
+export type Family = 'Sewn' | 'Glued' | 'Folded' | 'Mechanical'
 export const equipmentTypes = ['Household tools', 'Craft tools', 'Specialty punch', 'Binding machine'] as const
 export const difficulties = ['Beginner', 'Intermediate', 'Advanced'] as const
 export const spaces = ['Small desk', 'Table', 'Large table'] as const

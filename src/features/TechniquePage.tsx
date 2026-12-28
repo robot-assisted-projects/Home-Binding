@@ -1,4 +1,5 @@
-import { ArrowLeft, Check, CheckCircle2, Lightbulb, MinusCircle, Printer } from 'lucide-react'
+import { buyingGuides } from '../data/buying'
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Lightbulb, MinusCircle, Printer } from 'lucide-react'
 import { useStoredList, toggle } from '../ui/useStoredList'
 import { price } from '../domain/format'
 import type { Technique } from '../domain/technique'
@@ -57,6 +58,11 @@ function Equipment({ technique: t }: { technique: Technique }) {
         Both setups make the same book. Prices estimate the total cost of reusable tools in US dollars, assuming
         you already own common household items.
       </p>
+      {buyingGuides[t.id] && (
+        <a className="text-button" href={'#/equipment/' + t.id}>
+          Compare equipment models and prices <ArrowRight size={17} />
+        </a>
+      )}
       <div className="pair">
         {[t.gear.basic, t.gear.upgraded].map((gear, idx) => (
           <div key={idx}>
@@ -163,8 +169,7 @@ export function TechniquePage({ technique: t, actions }: { technique: Technique;
         <Instructions technique={t} />
         {t.references && (
           <section className="spec-links">
-            <h2>Equipment references</h2>
-            <p>Check the specifications for your exact model before choosing compatible supplies.</p>
+            <h2>Further reading</h2>
             <ul>
               {t.references.map(({ name, url }) => (
                 <li key={url}>

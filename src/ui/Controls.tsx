@@ -95,6 +95,9 @@ export function FamilyIcon({ family }: { family: Family }) {
           <path d="M9 7h6v3l3 3v7q0 2-2 2H8q-2 0-2-2v-7l3-3zM10 7l1-5h2l1 5M6 14h12M6 19h12" />
         </>
       )}
+      {family === 'Folded' && (
+        <path d="M2 6 9 3l6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15" />
+      )}
       {family === 'Mechanical' && (
         <>
           <rect x="6" y="3" width="14" height="18" rx="2" />

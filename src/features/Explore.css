@@ -25,6 +25,7 @@
   padding: 9px 16px; gap: 8px; min-height: 41px; border: 1px solid var(--line); border-radius: 40px;
   font-size: 14px; font-weight: 570; white-space: nowrap; color: #36425a;
 }
+.families button:first-child { gap: .24em; }
 .families button:hover,.filter-tags button:hover { background: var(--soft); color: var(--blue); }
 .families button[aria-pressed=true] { background: var(--blue); color: white; border-color: var(--blue); }
 .find { gap: 12px; }
@@ -108,7 +109,7 @@
   .intro p { font-size: 16px; max-width: 97%; }
   .card-art { height: 190px; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1130px) {
   .toolbar { flex-wrap: wrap; }
   .find { width: 100%; gap: 10px; }
   .search { flex: 1; width: 100px; }
@@ -139,10 +140,11 @@
   .list-view .card-actions > * { font-size: 12px; }
   .list-view .card-actions svg { width: 13px; }
 }
-@media (max-width: 515px) {
+@media (max-width: 630px) {
+  .all-label { display: none; }
   .families svg { display: none; }
   .families { justify-content: space-between; gap: 4px; }
-  .families button { flex: 1 0 auto; justify-content: center; padding-inline: 6px; font-size: clamp(11px, 3.3vw, 14px); }
+  .families button { flex: 1 0 auto; justify-content: center; padding-inline: 6px; font-size: clamp(11px, 3.15vw, 14px); }
   .find { gap: 6px; }
   .filters.button { padding-inline: 10px; gap: 6px; }
   .search { padding: 0 9px; gap: 6px; }

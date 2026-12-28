@@ -35,8 +35,8 @@ export function Introduction({ count }: { count: number }) {
             Bookbinding <span>at home</span>
           </h1>
           <p>
-            Explore {count} ways to bind books and notebooks, from simple hand stitching to desktop binding
-            machines.
+            Explore {count} ways to bind books and notebooks, from folding a single sheet to using desktop
+            binding machines.
           </p>
           <div className="intro-actions">
             <a className="button" href="#/guide">
@@ -61,7 +61,7 @@ const facets = [
   { key: 'paper', label: 'Paper format', options: paperFormats },
   { key: 'opening', label: 'How it opens', options: openings },
   { key: 'space', label: 'Work surface', options: spaces },
-  { key: 'budget', label: 'Starter tools', options: [5, 10, 15, 20, 50, 100, 250, 500, 1000, 1500] },
+  { key: 'budget', label: 'Starter tools', options: [5, 10, 15, 20, 50, 100, 250, 500, 1000, 1500, 2500] },
   { key: 'minutes', label: 'Hands-on time', options: [15, 30, 60, 120] },
 ] as const
 
@@ -147,8 +147,8 @@ export function Explore({ techniques, filters, setFilters, actions }: ExplorePro
     <section className="container collection" aria-label="Binding techniques">
       <div className="toolbar">
         <div className="families" role="group" aria-label="Binding family">
-          <button aria-pressed={!filters.family} onClick={() => choose()}>
-            All techniques
+          <button aria-label="All techniques" aria-pressed={!filters.family} onClick={() => choose()}>
+            All<span className="all-label"> techniques</span>
           </button>
           {families.map((family) => (
             <button key={family} aria-pressed={filters.family === family} onClick={() => choose(family)}>

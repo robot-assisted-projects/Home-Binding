@@ -37,12 +37,12 @@ export default {
   ],
   gear: {
     basic: {
-      cost: [100, 230],
+      cost: [55, 100],
       tools: ['Manual 3-to-1 wire binding machine with a punch and adjustable wire closer'],
       note: 'Look for a Letter setting that punches 32 holes and a closer that accepts ⅜ in wire. A machine that only punches leaves the loops open.',
     },
     upgraded: {
-      cost: [330, 480],
+      cost: [210, 480],
       tools: ['Heavy-duty 3-to-1 punch and closer with selectable punch pins', 'Wire hanger'],
       note: 'Switch individual pins off for shorter books. A hanger supports the open loops while you load several batches of pages.',
     },

@@ -36,12 +36,12 @@ export default {
   ],
   gear: {
     basic: {
-      cost: [750, 1100],
+      cost: [700, 900],
       tools: ['OPUS Atlas 190 manual channel binding press', 'METALBIND cover guide and channel sizing gauge'],
       note: 'Check local availability of the matching channels and covers before buying. For one thesis or keepsake, a shop with a channel press may be cheaper.',
     },
     upgraded: {
-      cost: [1000, 1600],
+      cost: [900, 1300],
       tools: ['OPUS Atlas 300 mono press', 'METALBIND guide bars and channel sizing gauge'],
       note: 'The larger press is useful for books over 190 sheets. Fit its magnetic guide and the thick guide bar for this 7 mm channel, following the Atlas 300 diagram.',
     },

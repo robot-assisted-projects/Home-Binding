@@ -16,7 +16,7 @@ export default {
     'Pages are hard to remove unnoticed',
   ],
   cons: [
-    'An expensive machine is essential',
+    'You need a hot-knife machine or a print shop',
     'The strip holds the inner margin tightly shut',
     'Page changes require removing and replacing the strips',
   ],
@@ -36,9 +36,11 @@ export default {
   ],
   gear: {
     basic: {
-      cost: [1900, 2500],
-      tools: ['GBC VeloBind System One with manual 11-hole punch and electric hot-knife finisher'],
-      note: 'For occasional use, ask a print shop for 11-pin hot-knife binding. A low-cost four-pin reclosable punch cannot seal these strips.',
+      cost: [1250, 2500],
+      tools: [
+        'Manual 11-hole punch with a hot-knife finisher, such as the Tamerica V2000-PRO or GBC VeloBind System One',
+      ],
+      note: 'The steps below use GBC machines. Follow your own manual for the sealing cycle. The Tamerica needs you to hold its handle down. For a single book, ask a print shop for 11-pin hot-knife binding.',
     },
     upgraded: {
       cost: [3000, 4000],
@@ -53,7 +55,7 @@ export default {
     },
     {
       title: 'Punch the book',
-      text: 'Push each batch of 15 sheets fully into the slot and left against the guide. Lower and raise the punch handle, or press Punch on System Two. Punch each cover separately. Keep fingers out of the slot.',
+      text: 'Push each batch of up to 15 sheets fully into the slot and left against the guide. Lower and raise the punch handle, or press Punch on System Two. Punch each cover separately. Keep fingers out of the slot.',
     },
     {
       title: 'Seat the receiving strip',
@@ -69,7 +71,7 @@ export default {
     },
     {
       title: 'Seal the strips',
-      text: 'Pull the pressure bar toward you and lower it onto the book. Keep clear of the heated cutter. On System One, lower the handle smoothly and leave it down. On System Two, press Bind. Wait until the indicator goes out.',
+      text: 'Pull the pressure bar toward you and lower it onto the book. Keep clear of the heated cutter. On GBC System One, lower the handle smoothly and leave it down. On System Two, press Bind. For other machines, follow the sealing instructions in your manual. Wait until the indicator goes out.',
     },
     {
       title: 'Check the rivets',
@@ -78,6 +80,10 @@ export default {
   ],
   tip: 'Keep the separate punch and bind guides in position for the entire batch. Recheck both if you switch between Letter and Legal pages.',
   references: [
+    {
+      name: 'Tamerica V2000-PRO operating instructions (PDF)',
+      url: 'https://manuals.mybinding.com/tamerica-v2000-pro-hot-knife-velobind-style-binding-machine-user-manual.pdf',
+    },
     {
       name: 'GBC VeloBind System One manual (PDF)',
       url: 'https://manuals.mybinding.com/gbc-velobind-system-one-users-manual.pdf',
