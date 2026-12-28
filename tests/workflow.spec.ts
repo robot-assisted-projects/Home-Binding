@@ -1,0 +1,67 @@
+import { test, expect } from '@playwright/test'
+import { catalog } from '../src/data/catalog.ts'
+
+test('read the primer, filter to a family, save a book and check off a step', async ({ page }) => {
+  await page.goto('./')
+  await page.locator('main').getByRole('link', { name: 'Beginner’s guide' }).click()
+  await page.getByRole('link', { name: 'Browse sewn techniques' }).click()
+  await expect(page.getByRole('article')).toHaveCount(catalog.filter((t) => t.family === 'Sewn').length)
+  await page.getByRole('searchbox').fill('pamphlet')
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Save Pamphlet Stitch' }).click()
+  await page.reload()
+  await page.getByRole('link', { name: 'Saved techniques, 1' }).click()
+  await page.getByRole('link', { name: 'Pamphlet Stitch' }).click()
+  await expect(page.getByRole('heading', { name: 'Pamphlet Stitch' })).toBeVisible()
+  await page.getByRole('button', { name: /Fold a 24-page booklet/ }).click()
+  await page.reload()
+  await expect(page.getByText(/1 of 6 steps complete/)).toBeVisible()
+  await page.getByRole('button', { name: 'Reset steps' }).click()
+  await expect(page.getByText(/0 of 6 steps complete/)).toBeVisible()
+  await page.getByRole('button', { name: 'Remove Pamphlet Stitch from saved' }).click()
+  await page.getByRole('link', { name: 'Saved techniques, 0' }).click()
+  await expect(page.getByText('Your collection is empty')).toBeVisible()
+})
+
+test('compare across families, change selection, clear', async ({ page }) => {
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Add Pamphlet Stitch to comparison' }).click()
+  await page.getByRole('button', { name: 'Glued', exact: true }).click()
+  await page.getByRole('button', { name: 'Add Perfect Binding to comparison' }).click()
+  await page.locator('aside').getByRole('link', { name: 'Compare' }).click()
+  const table = page.getByRole('table')
+  await expect(table.locator('thead a')).toHaveCount(2)
+  await expect(table.getByText('12–24 hours to dry')).toBeVisible()
+  await page.getByRole('button', { name: 'Add technique' }).click()
+  await page.getByRole('button', { name: /Saddle Stitch/ }).click()
+  await expect(table.locator('thead a')).toHaveCount(3)
+  await expect(table.getByText('Stapler that opens flat')).toBeVisible()
+  await page.getByRole('button', { name: 'Remove Perfect Binding' }).click()
+  await expect(table.locator('thead a')).toHaveCount(2)
+  await page.getByRole('button', { name: 'Clear all' }).click()
+  await expect(table).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Perfect Binding/ })).toBeVisible()
+})
+
+test('view modes, budget filters and a recoverable empty result', async ({ page }) => {
+  await page.goto('./')
+  await page.getByRole('button', { name: 'List view' }).click()
+  await page.getByRole('button', { name: 'Filters' }).click()
+  await page.getByRole('combobox', { name: 'Starter tools', exact: true }).selectOption('5')
+  await page.getByRole('button', { name: /Show .* technique/ }).click()
+  await expect(page.getByRole('article')).toHaveCount(catalog.filter((t) => t.gear.basic.cost[1] <= 5).length)
+  await page.getByRole('searchbox').fill('unmatched')
+  await expect(page.getByText('No matching techniques')).toBeVisible()
+  await page.getByRole('button', { name: 'Clear search and filters' }).click()
+  await expect(page.getByRole('article')).toHaveCount(catalog.length)
+  await page.getByRole('button', { name: 'Grid view' }).click()
+})
+
+test('each project opens directly with the correct steps and fits the viewport', async ({ page }) => {
+  for (const t of catalog) {
+    await page.goto('./#/technique/' + t.id)
+    await expect(page.getByRole('heading', { level: 1, name: t.name })).toBeVisible()
+    await expect(page.locator('ol li')).toHaveCount(t.steps.length)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+})

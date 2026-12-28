@@ -1,0 +1,143 @@
+import { useEffect, useState } from 'react'
+import { ArrowRight, X } from 'lucide-react'
+import { catalog } from './data/catalog'
+import { comparisonLimit } from './domain/comparison'
+import { selectByIds, type Filters } from './domain/discovery'
+import { Compare } from './features/Compare'
+import { Explore, Introduction, Saved } from './features/Explore'
+import { TechniquePage } from './features/TechniquePage'
+import { Guide, Tools } from './features/Learn'
+import { Dialog } from './ui/Controls'
+import { Header } from './ui/Header'
+import { useStoredList, toggle } from './ui/useStoredList'
+
+const techniqueIds = catalog.map((t) => t.id)
+const path = () => window.location.hash.slice(1) || '/'
+
+function useLocation() {
+  const [route, setRoute] = useState(path)
+  useEffect(() => {
+    const handleChange = () => setRoute(path())
+    window.addEventListener('hashchange', handleChange)
+    return () => window.removeEventListener('hashchange', handleChange)
+  }, [])
+  return route
+}
+
+export function App() {
+  const route = useLocation()
+  const [saved, setSaved] = useStoredList('home-binding.saved', techniqueIds)
+  const [comparing, setComparing] = useStoredList('home-binding.comparing', techniqueIds, comparisonLimit)
+  const [filters, setFilters] = useState<Filters>({})
+  const [limit, setLimit] = useState(false)
+  const actions = {
+    saved,
+    comparing,
+    save: (id: string) => setSaved(toggle(saved, id)),
+    compare: (id: string) => {
+      const next = toggle(comparing, id)
+      if (next.length > comparisonLimit) setLimit(true)
+      else setComparing(next)
+    },
+  }
+  const technique = catalog.find((t) => route === '/technique/' + t.id)
+  const selected = selectByIds(catalog, comparing)
+
+  useEffect(() => {
+    const title = document.querySelector('main h1')?.textContent
+    document.title = title + ' · Home Binding'
+    setLimit(false)
+    document.querySelector('main')?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [route])
+
+  function page() {
+    switch (route) {
+      case '/':
+        return (
+          <>
+            <Introduction />
+            <Explore techniques={catalog} actions={actions} filters={filters} setFilters={setFilters} />
+          </>
+        )
+      case '/guide':
+        return <Guide catalog={catalog} onFamily={(family) => setFilters({ family })} />
+      case '/tools':
+        return <Tools />
+      case '/saved':
+        return <Saved actions={actions} techniques={selectByIds(catalog, saved)} />
+      case '/compare':
+        return <Compare catalog={catalog} selected={selected} onChange={setComparing} />
+      default:
+        return technique ? (
+          <TechniquePage key={technique.id} technique={technique} actions={actions} />
+        ) : (
+          <div className="empty">
+            <h1>Guide not found</h1>
+            <a className="button" href="#/">
+              Browse techniques
+            </a>
+          </div>
+        )
+    }
+  }
+  const tray = comparing.length > 0 && (route === '/' || route === '/saved' || technique)
+
+  return (
+    <>
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          document.querySelector('main')?.focus()
+        }}
+      >
+        Skip to content
+      </a>
+      <Header route={route} saved={saved.length} comparing={comparing.length} />
+      <main tabIndex={-1} id="main">
+        {page()}
+      </main>
+      <footer className={tray ? 'has-tray' : ''}>
+        <div className="container between">
+          <a className="brand" href="#/">
+            <img src="./book.svg" alt="" />
+            Home Binding
+          </a>
+          <a href="#/guide">Beginner’s guide</a>
+          <a href="#/tools">Tools &amp; materials</a>
+        </div>
+      </footer>
+      {tray && (
+        <aside aria-label="Selected techniques" className="tray">
+          <div className="container">
+            <strong aria-live="polite">
+              {comparing.length} of {comparisonLimit} selected
+            </strong>
+            {selected.map((t) => (
+              <button key={t.id} aria-label={'Remove ' + t.name} onClick={() => actions.compare(t.id)}>
+                {t.name}
+                <X size={15} />
+              </button>
+            ))}
+            <button className="clear" onClick={() => setComparing([])}>
+              Clear
+            </button>
+            <a className="button" href="#/compare">
+              Compare <ArrowRight size={17} />
+            </a>
+          </div>
+        </aside>
+      )}
+      {limit && (
+        <Dialog title="Three techniques selected" onClose={() => setLimit(false)}>
+          <p>Remove a technique from your comparison to make room for another.</p>
+          <a className="button" href="#/compare">
+            Review comparison <ArrowRight size={17} />
+          </a>
+        </Dialog>
+      )}
+    </>
+  )
+}
