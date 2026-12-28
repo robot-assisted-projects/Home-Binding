@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: publish-home-binding
   cancel-in-progress: false
 
 jobs:
@@ -26,21 +26,68 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: dist
+          name: site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
 
-  deploy:
+  publish:
     if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: publish
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: published
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+      - name: Publish the latest successful build to the Pages branch
+        working-directory: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "A newer push superseded this build."
+            exit 0
+          fi
+          test -s ../dist/index.html
+          rsync -a --delete --exclude=/.git --exclude=/CNAME ../dist/ ./
+          touch .nojekyll
+          echo "$GITHUB_SHA" > version.txt
+          git add --all
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+
+          # A push by GITHUB_TOKEN alone may not trigger a Pages build.
+          api="repos/$GITHUB_REPOSITORY/pages"
+          revision=$(git rev-parse HEAD)
+          gh api --method POST "$api/builds" --silent
+          for attempt in {1..48}; do
+            state=$(gh api "$api/builds/latest" --jq '[.commit, .status] | join(" ")')
+            if [[ "$state" == "$revision built" ]]; then
+              gh api "$api" --jq .html_url
+              exit 0
+            fi
+            if [[ "$state" == "$revision errored" ]]; then
+              echo "::error::GitHub Pages could not build $revision"
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "::error::Timed out waiting for GitHub Pages to publish $revision"
+          exit 1
