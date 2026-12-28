@@ -66,3 +66,13 @@ test('cost and duration units remain consistent', () => {
   assert.equal(duration([15, 30]), '15–30 min')
   assert.equal(duration([90, 180]), '1.5–3 hr')
 })
+
+test('equipment filters distinguish machine projects from basic and specialized tools', () => {
+  const [wire, comb, disc, coil] = selectByIds(catalog, ['wire-o', 'comb', 'discbound', 'spiral'])
+  assert.ok(matches(wire, { family: 'Mechanical', equipment: 'Binding machine', query: 'wire-o' }))
+  assert.ok(matches(comb, { equipment: 'Binding machine', query: 'curved plastic' }))
+  assert.ok(matches(disc, { equipment: 'Specialty punch' }))
+  assert.ok(!matches(coil, { equipment: 'Binding machine' }))
+  assert.ok(matches(coil, { equipment: 'Household tools' }))
+  assert.equal(price([1900, 2500]), '$1,900–2,500')
+})

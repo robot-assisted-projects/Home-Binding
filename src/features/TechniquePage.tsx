@@ -102,7 +102,9 @@ export function TechniquePage({ technique: t, actions }: { technique: Technique;
       </div>
       <header className="feature-header">
         <div>
-          <div className="eyebrow">{t.family} binding</div>
+          <div className="eyebrow">
+            {t.family} binding · {t.equipment}
+          </div>
           <h1 className="page-heading">{t.name}</h1>
           <Stats technique={t} />
           <p>{t.overview}</p>
@@ -159,6 +161,21 @@ export function TechniquePage({ technique: t, actions }: { technique: Technique;
         </section>
         <Equipment technique={t} />
         <Instructions technique={t} />
+        {t.references && (
+          <section className="spec-links">
+            <h2>Equipment references</h2>
+            <p>Check the specifications for your exact model before choosing compatible supplies.</p>
+            <ul>
+              {t.references.map(({ name, url }) => (
+                <li key={url}>
+                  <a className="text-button" href={url}>
+                    {name} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <a href="#/" className="text-button">
           <ArrowLeft size={17} />
           Explore other techniques

@@ -1,13 +1,32 @@
-import { ArrowRight, BookOpen, Bookmark, Grid2X2, List, Search, SlidersHorizontal, X } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  Bookmark,
+  Columns2,
+  Grid2X2,
+  List,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react'
 import { useState } from 'react'
+import { spineComparison } from '../domain/comparison'
 import { matches, type Filters } from '../domain/discovery'
-import { difficulties, spaces, paperFormats, openings, type Family, type Technique } from '../domain/technique'
+import {
+  difficulties,
+  equipmentTypes,
+  spaces,
+  paperFormats,
+  openings,
+  type Family,
+  type Technique,
+} from '../domain/technique'
 import { Anatomy } from '../ui/Anatomy'
 import { BookArt, tint } from '../ui/BookArt'
 import { CompareButton, Dialog, FamilyIcon, SaveButton, Stats, type Actions } from '../ui/Controls'
 import './Explore.css'
 
-export function Introduction() {
+export function Introduction({ count }: { count: number }) {
   return (
     <section className="intro">
       <div className="container">
@@ -16,14 +35,19 @@ export function Introduction() {
             Bookbinding <span>at home</span>
           </h1>
           <p>
-            Explore binding techniques, compare tools and costs, and learn how to make your own books and
-            notebooks.
+            Explore {count} ways to bind books and notebooks, from simple hand stitching to desktop binding
+            machines.
           </p>
-          <a className="button" href="#/guide">
-            <BookOpen size={20} />
-            Beginner’s guide
-            <ArrowRight size={18} />
-          </a>
+          <div className="intro-actions">
+            <a className="button" href="#/guide">
+              <BookOpen size={20} />
+              Beginner’s guide
+              <ArrowRight size={18} />
+            </a>
+            <a className="button secondary" href={spineComparison}>
+              <Columns2 size={18} /> Wire, comb or coil?
+            </a>
+          </div>
         </div>
         <Anatomy />
       </div>
@@ -33,15 +57,16 @@ export function Introduction() {
 
 const facets = [
   { key: 'difficulty', label: 'Skill level', options: difficulties },
+  { key: 'equipment', label: 'Starter equipment', options: equipmentTypes },
   { key: 'paper', label: 'Paper format', options: paperFormats },
   { key: 'opening', label: 'How it opens', options: openings },
   { key: 'space', label: 'Work surface', options: spaces },
-  { key: 'budget', label: 'Starter tools', options: [5, 10, 15, 20] },
+  { key: 'budget', label: 'Starter tools', options: [5, 10, 15, 20, 50, 100, 250, 500, 1000, 1500] },
   { key: 'minutes', label: 'Hands-on time', options: [15, 30, 60, 120] },
 ] as const
 
 function filterLabel(key: string, value: number | string) {
-  if (key === 'budget') return 'Up to $' + value
+  if (key === 'budget') return 'Up to $' + value.toLocaleString('en-US')
   if (key === 'minutes') return 'Up to ' + value + ' min'
   return value
 }
@@ -234,6 +259,9 @@ export function Cards({
             </h2>
             <Stats technique={technique} />
             <p>{technique.summary}</p>
+            <div className="starter-equipment">
+              Starter equipment <strong>{technique.equipment}</strong>
+            </div>
             <div className="between card-actions">
               <CompareButton technique={technique} actions={actions} />
               <span className="text-button">

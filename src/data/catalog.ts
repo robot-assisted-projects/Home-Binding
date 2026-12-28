@@ -8,6 +8,15 @@ import saddle from './techniques/saddle.ts'
 import caseBinding from './techniques/case.ts'
 import spiral from './techniques/spiral.ts'
 import screwPost from './techniques/screw-post.ts'
+import wire from './techniques/wire-o.ts'
+import comb from './techniques/comb.ts'
+import discs from './techniques/discbound.ts'
+import snap from './techniques/snap.ts'
+import ring from './techniques/ring.ts'
+import thermal from './techniques/thermal.ts'
+import strip from './techniques/strip.ts'
+import channel from './techniques/channel.ts'
+import slide from './techniques/slide.ts'
 
 export const catalog: readonly Technique[] = [
   pamphlet,
@@ -16,7 +25,16 @@ export const catalog: readonly Technique[] = [
   longStitch,
   perfect,
   caseBinding,
-  saddle,
+  thermal,
+  wire,
+  comb,
   spiral,
+  discs,
+  snap,
+  ring,
   screwPost,
+  saddle,
+  slide,
+  strip,
+  channel,
 ]

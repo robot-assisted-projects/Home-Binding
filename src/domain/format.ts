@@ -1,6 +1,8 @@
 import type { Range } from './technique.ts'
 
-export const price = ([low, high]: Range) => (low === high ? '$' + low : '$' + low + '–' + high)
+const dollars = new Intl.NumberFormat('en-US')
+export const price = ([low, high]: Range) =>
+  '$' + dollars.format(low) + (low === high ? '' : '–' + dollars.format(high))
 
 export function duration([low, high]: Range) {
   if (low >= 60 && low % 30 === 0 && high % 30 === 0) {

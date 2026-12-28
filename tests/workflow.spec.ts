@@ -65,3 +65,40 @@ test('each project opens directly with the correct steps and fits the viewport',
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
 })
+
+test('compare wire, comb and coil directly without losing a personal selection', async ({ page }) => {
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Add Coptic Stitch to comparison' }).click()
+  await page.getByRole('link', { name: 'Wire, comb or coil?' }).click()
+  await page.reload()
+  const table = page.getByRole('table')
+  await expect(table.locator('thead a')).toHaveCount(3)
+  for (const title of ['Twin-Loop Wire Binding', 'Plastic Comb Binding', 'Spiral Binding']) {
+    await expect(table.getByRole('link', { name: new RegExp(title) })).toBeVisible()
+  }
+  await expect(
+    table.getByRole('row', { name: 'Starter equipment Binding machine Binding machine Household tools' }),
+  ).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('button', { name: 'Remove Coptic Stitch from comparison' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await page.getByRole('link', { name: 'Wire, comb or coil?' }).click()
+  await page.getByRole('button', { name: 'Remove Spiral Binding' }).click()
+  await expect(table.locator('thead a')).toHaveCount(2)
+  await expect(page).toHaveURL(/#\/compare$/)
+})
+
+test('find machine bindings by family, starter equipment and budget', async ({ page }) => {
+  await page.goto('./')
+  await page.getByRole('button', { name: 'Mechanical', exact: true }).click()
+  await page.getByRole('button', { name: 'Filters' }).click()
+  await page.getByRole('combobox', { name: 'Starter equipment' }).selectOption('Binding machine')
+  await page.getByRole('combobox', { name: 'Starter tools' }).selectOption('250')
+  await page.getByRole('button', { name: /Show .* techniques/ }).click()
+  await expect(page.getByRole('article')).toHaveCount(2)
+  await page.getByRole('link', { name: 'Plastic Comb Binding' }).click()
+  await expect(page.getByRole('heading', { name: 'Plastic Comb Binding' })).toBeVisible()
+  await expect(page.getByText(/19 teeth/)).toBeVisible()
+})

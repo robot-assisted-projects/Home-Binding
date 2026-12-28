@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowRight, Lightbulb } from 'lucide-react'
-import { families, glossary, tools } from '../data/learning'
+import { families, glossary, tools, spineExamples } from '../data/learning'
 import type { Family, Technique } from '../domain/technique'
+import { spineComparison } from '../domain/comparison'
+import { BookArt, tint } from '../ui/BookArt'
 import { Anatomy } from '../ui/Anatomy'
 import { FamilyIcon } from '../ui/Controls'
 import './Reading.css'
@@ -53,6 +55,27 @@ export function Guide({
             <strong>Want to draw across the middle?</strong> Look for a binding that opens flat, like Coptic
             stitch. For taking notes on the go, a spiral book can fold back on itself.
           </p>
+        </section>
+        <section>
+          <h2>Wire, comb or coil?</h2>
+          <p>
+            Look at the spine of a notebook you like. The shape of the fastener tells you which equipment to
+            look for.
+          </p>
+          <div className="spine-examples">
+            {spineExamples.map(({ id, title, text }) => (
+              <a key={id} href={'#/technique/' + id}>
+                <div style={{ backgroundColor: tint(id) }}>
+                  <BookArt id={id} />
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </a>
+            ))}
+          </div>
+          <a className="text-button" href={spineComparison}>
+            Compare these three bindings <ArrowRight size={17} />
+          </a>
         </section>
         <section>
           <h2>Three families of binding</h2>
@@ -117,6 +140,38 @@ export function Tools() {
           Build a kit around the jobs you do often. For a first book, a few items from a sewing box, a kitchen
           drawer and a desk may be enough.
         </p>
+        <section>
+          <h2>When is a machine worth it?</h2>
+          <p>
+            <strong>For a single book,</strong> ask a copy shop about punching a stack or try a kit with
+            pre-punched sheets. A <a href="#/technique/slide">slide bar</a> can hold a short report without any
+            holes.
+          </p>
+          <p>
+            <strong>For a planner you change often,</strong> start with a{' '}
+            <a href="#/technique/discbound">disc punch</a> or <a href="#/technique/snap">snap spine punch</a>.
+            Confirm you can get matching refills locally.
+          </p>
+          <p>
+            <strong>For batches of notebooks,</strong> a manual machine can pay off. Divide the machine price by
+            what you save per book after supplies. If a machine costs $120 and saves $4 a book, it takes 30
+            books to break even.
+          </p>
+          <p>
+            <strong>For a smooth spine,</strong> a <a href="#/technique/thermal">thermal binder</a> uses covers
+            with built-in glue. A <a href="#/technique/channel">metal channel press</a> or{' '}
+            <a href="#/technique/strip">heated strip binder</a> takes more space and can cost hundreds or
+            thousands of dollars. Compare shop prices first.
+          </p>
+          <aside className="tip">
+            <Lightbulb />
+            Check the paper size, hole spacing and shape, maximum book thickness, and clearance for the handle.
+            A machine that punches twenty sheets per stroke can bind a much thicker book in batches.
+          </aside>
+          <a className="text-button" href={spineComparison}>
+            Compare wire, comb and coil equipment <ArrowRight size={17} />
+          </a>
+        </section>
         <section>
           <h2>What to use and when to upgrade</h2>
           <div className="tool-list">

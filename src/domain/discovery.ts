@@ -4,6 +4,7 @@ export interface Filters {
   family?: Family
   query?: string
   difficulty?: Difficulty
+  equipment?: Technique['equipment']
   paper?: Technique['paper']
   opening?: Technique['opening']
   space?: Space
@@ -14,6 +15,7 @@ export interface Filters {
 export function matches(technique: Technique, filters: Filters) {
   const { query, family, difficulty, paper, opening, space, budget, minutes } = filters
   if (family && technique.family !== family) return false
+  if (filters.equipment && technique.equipment !== filters.equipment) return false
   if (difficulty && technique.difficulty !== difficulty) return false
   if (paper && technique.paper !== paper) return false
   if (opening && technique.opening !== opening) return false
@@ -24,6 +26,7 @@ export function matches(technique: Technique, filters: Filters) {
   const searchable = [
     technique.name,
     technique.family,
+    technique.equipment,
     technique.summary,
     technique.overview,
     ...technique.bestFor,

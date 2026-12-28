@@ -4,6 +4,7 @@ export default {
   id: 'case',
   name: 'Case Binding',
   family: 'Glued',
+  equipment: 'Craft tools',
   difficulty: 'Advanced',
   summary: 'Fit a sewn book into a cloth-covered hard case with glued endpapers.',
   overview:

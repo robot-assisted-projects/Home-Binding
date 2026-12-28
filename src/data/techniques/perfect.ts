@@ -4,6 +4,7 @@ export default {
   id: 'perfect',
   name: 'Perfect Binding',
   family: 'Glued',
+  equipment: 'Craft tools',
   difficulty: 'Intermediate',
   summary: 'Glue loose pages into a soft cover for a paperback with a smooth, square spine.',
   overview:

@@ -4,6 +4,7 @@ export default {
   id: 'long-stitch',
   name: 'Long Stitch',
   family: 'Sewn',
+  equipment: 'Craft tools',
   difficulty: 'Intermediate',
   summary: 'Sew several folded sections through a wraparound cover in long parallel lines.',
   overview:

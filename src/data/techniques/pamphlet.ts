@@ -4,6 +4,7 @@ export default {
   id: 'pamphlet',
   name: 'Pamphlet Stitch',
   family: 'Sewn',
+  equipment: 'Household tools',
   difficulty: 'Beginner',
   summary: 'Three holes and one length of thread turn folded sheets into a slim notebook.',
   overview:

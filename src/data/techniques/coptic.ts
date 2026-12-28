@@ -4,6 +4,7 @@ export default {
   id: 'coptic',
   name: 'Coptic Stitch',
   family: 'Sewn',
+  equipment: 'Craft tools',
   difficulty: 'Advanced',
   summary: 'Link folded sections into an exposed chain that lets the book open flat.',
   overview:

@@ -2,6 +2,7 @@ import { duration, price } from './format.ts'
 import type { Technique } from './technique.ts'
 
 export const comparisonLimit = 3
+export const spineComparison = '#/compare/wire-o,comb,spiral'
 
 type ComparisonSection = {
   title: string
@@ -16,6 +17,8 @@ export const comparisonSections: ComparisonSection[] = [
     title: 'At a glance',
     rows: [
       { label: 'Family', value: (t) => t.family },
+      { label: 'How it works', value: (t) => t.summary },
+      { label: 'Starter equipment', value: (t) => t.equipment },
       { label: 'Skill level', value: (t) => t.difficulty },
       { label: 'Basic tool cost', value: (t) => price(t.gear.basic.cost) },
       { label: 'Supplies per book', value: (t) => price(t.suppliesCost) },

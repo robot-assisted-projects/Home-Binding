@@ -76,14 +76,25 @@ jobs:
           # A push by GITHUB_TOKEN alone may not trigger a Pages build.
           api="repos/$GITHUB_REPOSITORY/pages"
           revision=$(git rev-parse HEAD)
-          gh api --method POST "$api/builds" --silent
-          for attempt in {1..48}; do
-            state=$(gh api "$api/builds/latest" --jq '[.commit, .status] | join(" ")')
+          url=$(gh api "$api" --jq .html_url)
+          sleep 10
+          latest_build() {
+            gh api "$api/builds/latest" --jq '[.commit, .status] | join(" ")'
+          }
+          state=$(latest_build)
+          if [[ "$state" != "$revision "* || "$state" == "$revision errored" ]]; then
+            gh api --method POST "$api/builds" --silent
+          fi
+          for attempt in {1..45}; do
+            state=$(latest_build)
             if [[ "$state" == "$revision built" ]]; then
-              gh api "$api" --jq .html_url
-              exit 0
+              live=$(curl -fsS --max-time 10 "${url}version.txt?source=$GITHUB_SHA" || true)
+              if [[ "$live" == "$GITHUB_SHA" ]]; then
+                echo "Published $GITHUB_SHA to $url"
+                exit 0
+              fi
             fi
-            if [[ "$state" == "$revision errored" ]]; then
+            if [[ "$state" == "$revision errored" && "$attempt" -gt 1 ]]; then
               echo "::error::GitHub Pages could not build $revision"
               exit 1
             fi

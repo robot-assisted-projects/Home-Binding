@@ -55,6 +55,8 @@ Saved techniques, comparison choices and completed steps use local browser stora
 
 ## GitHub Pages
 
-In the GitHub repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The workflow in `.github/workflows/pages.yml` runs the unit tests and production build on each push to `main`, then publishes only the contents of `dist/`. The repository’s built-in Actions token handles deployment.
+[Home Binding](https://robot-assisted-projects.github.io/Home-Binding/) publishes from the root of the `gh-pages` branch. Keep **Settings → Pages → Deploy from a branch** set to that source. Make all content changes on `main`. Treat `gh-pages` as generated output.
 
-To publish a commit already on `main` after enabling Pages, open **Actions → Publish Home Binding → Run workflow** and select `main`. Check the deployment result for the actual address. With the default domain, the project path is `/Home-Binding/`. Test a guide link such as `/Home-Binding/#/technique/pamphlet` by reloading it directly.
+On each push to `main`, [Publish Home Binding](.github/workflows/pages.yml) tests and builds the source with read-only access. A separate publishing job copies the output to `gh-pages`, preserves any custom domain file and checks that the public `version.txt` matches the source commit. The workflow uses the built-in Actions token. Superseded builds skip publication so older work cannot replace a newer push.
+
+To retry a failed build, open **Actions → Publish Home Binding → Run workflow** and select `main`. For deployment issues, check the **pages build and deployment** run for the generated commit. A direct guide link such as `/Home-Binding/#/technique/pamphlet` should load after a refresh.

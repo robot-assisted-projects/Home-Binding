@@ -4,6 +4,7 @@ export default {
   id: 'saddle',
   name: 'Saddle Stitch',
   family: 'Mechanical',
+  equipment: 'Household tools',
   difficulty: 'Beginner',
   summary: 'Fasten a thin booklet with two staples through the center fold.',
   overview:

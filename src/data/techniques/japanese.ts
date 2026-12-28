@@ -4,6 +4,7 @@ export default {
   id: 'japanese',
   name: 'Japanese Stab Binding',
   family: 'Sewn',
+  equipment: 'Craft tools',
   difficulty: 'Beginner',
   summary: 'Wrap thread around the edge of loose sheets to make a decorative stitched spine.',
   overview:

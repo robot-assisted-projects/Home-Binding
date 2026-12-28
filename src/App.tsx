@@ -25,7 +25,9 @@ function useLocation() {
 }
 
 export function App() {
-  const route = useLocation()
+  const location = useLocation()
+  const preset = location.startsWith('/compare/') ? location.slice('/compare/'.length).split(',') : null
+  const route = preset ? '/compare' : location
   const [saved, setSaved] = useStoredList('home-binding.saved', techniqueIds)
   const [comparing, setComparing] = useStoredList('home-binding.comparing', techniqueIds, comparisonLimit)
   const [filters, setFilters] = useState<Filters>({})
@@ -41,7 +43,12 @@ export function App() {
     },
   }
   const technique = catalog.find((t) => route === '/technique/' + t.id)
-  const selected = selectByIds(catalog, comparing)
+  // Viewing a shared comparison leaves any personal selections intact until the visitor edits it.
+  const selected = selectByIds(catalog, preset ?? comparing).slice(0, comparisonLimit)
+  function updateComparison(ids: string[]) {
+    setComparing(ids)
+    if (preset) window.location.replace('#/compare')
+  }
 
   useEffect(() => {
     const title = document.querySelector('main h1')?.textContent
@@ -49,14 +56,14 @@ export function App() {
     setLimit(false)
     document.querySelector('main')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
-  }, [route])
+  }, [location])
 
   function page() {
     switch (route) {
       case '/':
         return (
           <>
-            <Introduction />
+            <Introduction count={catalog.length} />
             <Explore techniques={catalog} actions={actions} filters={filters} setFilters={setFilters} />
           </>
         )
@@ -67,7 +74,7 @@ export function App() {
       case '/saved':
         return <Saved actions={actions} techniques={selectByIds(catalog, saved)} />
       case '/compare':
-        return <Compare catalog={catalog} selected={selected} onChange={setComparing} />
+        return <Compare catalog={catalog} selected={selected} onChange={updateComparison} />
       default:
         return technique ? (
           <TechniquePage key={technique.id} technique={technique} actions={actions} />
@@ -95,7 +102,7 @@ export function App() {
       >
         Skip to content
       </a>
-      <Header route={route} saved={saved.length} comparing={comparing.length} />
+      <Header route={route} saved={saved.length} comparing={selected.length} />
       <main tabIndex={-1} id="main">
         {page()}
       </main>

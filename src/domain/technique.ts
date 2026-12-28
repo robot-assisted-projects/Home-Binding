@@ -1,4 +1,5 @@
 export type Family = 'Sewn' | 'Glued' | 'Mechanical'
+export const equipmentTypes = ['Household tools', 'Craft tools', 'Specialty punch', 'Binding machine'] as const
 export const difficulties = ['Beginner', 'Intermediate', 'Advanced'] as const
 export const spaces = ['Small desk', 'Table', 'Large table'] as const
 export const paperFormats = ['Folded', 'Loose sheets'] as const
@@ -17,6 +18,7 @@ export interface Technique {
   id: string
   name: string
   family: Family
+  equipment: (typeof equipmentTypes)[number]
   difficulty: Difficulty
   summary: string
   overview: string
@@ -38,4 +40,5 @@ export interface Technique {
   }
   steps: { title: string; text: string }[]
   tip: string
+  references?: { name: string; url: string }[]
 }

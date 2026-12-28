@@ -4,10 +4,11 @@ export default {
   id: 'spiral',
   name: 'Spiral Binding',
   family: 'Mechanical',
+  equipment: 'Household tools',
   difficulty: 'Beginner',
   summary: 'Twist a continuous plastic coil through punched holes for a notebook that folds back.',
   overview:
-    'The pages turn independently around one flexible coil. You can try the method with pre-punched paper and covers, then invest in a matching punch if you want to use your own stock.',
+    'A single coil threads through all the holes. It can be metal or plastic. This project uses a flexible plastic coil. You can try the method with pre-punched paper and covers, then invest in a matching punch if you want to use your own stock.',
   bestFor: ['Desk planners', 'Recipe books', 'Field notebooks'],
   pros: [
     'Fold the cover all the way behind the pages',
@@ -72,4 +73,14 @@ export default {
     },
   ],
   tip: 'Test the coil on the first few holes before ordering a large batch. Wire loops and plastic combs use different hole patterns.',
+  references: [
+    {
+      name: '8 mm spiral coil specifications',
+      url: 'https://www.mybinding.com/products/8mm-black-4-1-pitch-spiral-binding-coil-100pk',
+    },
+    {
+      name: 'MyBinding 43-hole coil paper and pitch guide',
+      url: 'https://www.mybinding.com/collections/43-hole-coil-pre-punched-paper',
+    },
+  ],
 } satisfies Technique

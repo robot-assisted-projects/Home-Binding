@@ -9,17 +9,35 @@ export const families: Record<Family, { method: string; tradeoff: string }> = {
   },
   Glued: {
     method:
-      'Flexible glue holds a stack of sheets together or attaches a sewn book to its hard covers. A paperback and a cloth hardback look different, but both need time under pressure.',
+      'Adhesive holds sheets together or attaches a sewn book to its case. A brush and clamps work for many paperbacks. A thermal binder heats the glue in a ready-made cover.',
     tradeoff:
-      'You get a neat spine and plenty of room for pages. Leave space for drying and expect a glued paperback to resist opening flat.',
+      'You get a neat spine and plenty of room for pages. Allow time for glue to dry or cool, and expect a glued paperback to resist opening flat.',
   },
   Mechanical: {
     method:
-      'Staples, coils or removable metal posts hold the pages. Staples work through a fold. Coils and posts pass through holes along the edge of a stack.',
+      'A fastener holds the pages. A folded booklet can take staples. Loose sheets can sit on wire loops, combs, discs or rings. Slide bars and metal channels grip the edge without holes.',
     tradeoff:
-      'You can use the book immediately. Coils need a matching hole pattern, and posts take up space in the margin.',
+      'Choose discs or snap spines if you change pages often. Wire makes a compact notebook that folds back. The punch pattern has to match the fastener, so choose the spine before buying a machine.',
   },
 }
+
+export const spineExamples = [
+  {
+    id: 'wire-o',
+    title: 'Paired metal loops',
+    text: 'Wire-O folds all the way back. A closer squeezes the loops shut. Revisions usually need a new wire.',
+  },
+  {
+    id: 'comb',
+    title: 'Curved plastic teeth',
+    text: 'A comb has one solid back. Spread the teeth on an opener to replace pages in a workbook.',
+  },
+  {
+    id: 'spiral',
+    title: 'One continuous coil',
+    text: 'A spiral twists through the stack like a screw. A flexible plastic coil works well in a backpack.',
+  },
+]
 
 export const tools = [
   [
@@ -60,6 +78,22 @@ export const tools = [
 ]
 
 export const glossary = [
+  [
+    'Pitch',
+    'The spacing of the holes along the binding edge. A 3-to-1 pattern has three holes per inch. The shape, count and margins also need to match your spine.',
+  ],
+  [
+    'Punch capacity',
+    'The number of sheets a machine can punch in one stroke. A small punch can handle a thick book in several batches. Punch covers separately.',
+  ],
+  [
+    'Binding capacity',
+    'The thickness a spine or machine can hold. Size the actual stack with covers included. A sheet printed on both sides counts as two pages.',
+  ],
+  [
+    'Closer and opener',
+    'A wire closer compresses open metal loops into rings. A comb opener spreads curved plastic teeth to load or remove pages. Machines may include one of these tools alongside a punch.',
+  ],
   ['Signature', 'One group of folded sheets nested together. A single signature can be a complete booklet.'],
   ['Spine', 'The bound edge of a book. The opposite edge where you turn the pages is the fore edge.'],
   [

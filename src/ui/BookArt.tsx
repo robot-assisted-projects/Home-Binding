@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { alongSpine, hardware } from './Hardware'
 
 type Palette = [light: string, dark: string, edge: string, tint: string]
 const colors: Record<string, Palette> = {
@@ -11,20 +12,29 @@ const colors: Record<string, Palette> = {
   case: ['#ffaabc', '#e56587', '#b43864', '#fce9f0'],
   spiral: ['#acb9fa', '#6e80df', '#4652b8', '#ecefff'],
   'screw-post': ['#bfdd8b', '#80ae57', '#527a38', '#eff7df'],
+  'wire-o': ['#ffaeb2', '#e6556d', '#aa3947', '#ffecee'],
+  comb: ['#8adedc', '#33b5c0', '#147b8a', '#e1f7f7'],
+  discbound: ['#b1b7fb', '#7566d6', '#4d419c', '#eeedff'],
+  snap: ['#a0d2ff', '#3f90df', '#1b63a1', '#e7f3ff'],
+  ring: ['#ffdd86', '#ec933b', '#be5d17', '#fff2db'],
+  thermal: ['#a6e9e6', '#46b7ba', '#18797f', '#e4f6f6'],
+  strip: ['#efade2', '#cf66b1', '#9f3785', '#fcecf8'],
+  channel: ['#95b5dc', '#4269a3', '#2c4c83', '#e9f0fa'],
+  slide: ['#c5e7af', '#70bd82', '#418351', '#ebf8e9'],
 }
 
 export const tint = (id: string) => colors[id]?.[3] ?? '#f1f5ff'
 
 const ink = '#18294b'
 const holes = [0, 36, 72, 108]
-const alongSpine = (x: number) => 'translate(' + x + ' ' + x * 0.51 + ')'
 
 // The shared projection keeps scale consistent, while each edge shows its fastener.
 export function BookArt({ id }: { id: string }) {
   const key = useId()
   const [light, dark, edge] = colors[id] ?? colors.pamphlet
+  const binding = hardware[id]
   const slim = id === 'pamphlet' || id === 'saddle'
-  const height = slim ? 9 : id === 'japanese' ? 16 : 32
+  const height = binding?.height ?? (slim ? 9 : id === 'japanese' ? 16 : 32)
   const board = 'M32 59 134 15q4-2 8 0l125 64q6 3 0 6l-99 44q-5 2-9 0L32 65q-6-3 0-6Z'
   const threadColor = id === 'coptic' ? '#ffba51' : '#fffef9'
   return (
@@ -98,7 +108,8 @@ export function BookArt({ id }: { id: string }) {
         <path d={board} transform="translate(0 3)" fill={edge} />
         <path d={board} fill={'url(#' + key + 'top)'} />
         <path d="m32 62 128 65q4 2 8 0l99-44" stroke="#fff" opacity=".62" strokeWidth="1.25" />
-        {!slim && id !== 'coptic' && id !== 'spiral' && (
+        {binding && <binding.Fastener />}
+        {!slim && !binding && id !== 'coptic' && id !== 'spiral' && (
           <>
             <path d="m52 51 134 68" stroke={edge} strokeWidth="1.1" />
             <path d="m54 50 134 68" stroke="white" strokeWidth="1" opacity=".65" />

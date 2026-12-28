@@ -152,3 +152,23 @@
   .filter-fields { gap: 14px 10px; }
   .filter-fields select { padding: 8px 3px; }
 }
+
+.intro-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.intro .button.secondary { color: var(--blue); border-color: #c4d3f7; background: #ffffffab; box-shadow: none; }
+.intro .button.secondary:hover { background: white; border-color: var(--blue); }
+.intro .button.secondary svg { margin: 0; }
+.starter-equipment { display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: baseline; font-size: 13px; color: var(--muted); margin: auto 0 16px; }
+.starter-equipment strong { color: var(--ink); font-weight: 600; }
+.technique-card .card-actions { margin-top: 0; }
+.list-view .starter-equipment { margin-bottom: 8px; }
+@media (max-width: 960px) {
+  .intro .button { min-height: 44px; padding-inline: 12px; font-size: 14px; gap: 7px; }
+}
+@media (max-width: 720px) {
+  .intro-actions { justify-content: center; gap: 9px; }
+  .list-view .starter-equipment { font-size: 12px; }
+}
+@media (max-width: 410px) {
+  .intro .button { font-size: 13px; padding-inline: 9px; }
+  .intro .button svg:last-child { display: none; }
+}

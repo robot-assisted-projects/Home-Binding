@@ -4,6 +4,7 @@ export default {
   id: 'screw-post',
   name: 'Screw Post Binding',
   family: 'Mechanical',
+  equipment: 'Household tools',
   difficulty: 'Beginner',
   summary: 'Hold loose sheets between covers with metal posts you can unscrew to swap pages.',
   overview:
